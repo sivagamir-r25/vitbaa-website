@@ -1,0 +1,53 @@
+﻿services:
+  database:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vitbaa
+      POSTGRES_USER: vitbaa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in infra/.env}
+    volumes:
+      - infra_postgres_data_recovered:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vitbaa -d vitbaa"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  directus:
+    image: directus/directus:11.9.3
+    restart: unless-stopped
+    ports:
+      - "8055:8055"
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - infra_directus_uploads_recovered:/directus/uploads
+      - infra_directus_extensions_recovered:/directus/extensions
+    environment:
+      SECRET: ${DIRECTUS_SECRET:?Set DIRECTUS_SECRET in infra/.env}
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: ${DIRECTUS_ADMIN_PASSWORD:?Set DIRECTUS_ADMIN_PASSWORD in infra/.env}
+      DB_CLIENT: pg
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_DATABASE: vitbaa
+      DB_USER: vitbaa
+      DB_PASSWORD: ${DIRECTUS_DB_PASSWORD:?Set DIRECTUS_DB_PASSWORD in infra/.env}
+      PUBLIC_URL: http://localhost:8055
+      CORS_ENABLED: "true"
+      CORS_ORIGIN: http://localhost:3000
+      CORS_CREDENTIALS: "true"
+      REFRESH_TOKEN_COOKIE_SECURE: "false"
+      REFRESH_TOKEN_COOKIE_SAME_SITE: lax
+      SESSION_COOKIE_SECURE: "false"
+      SESSION_COOKIE_SAME_SITE: lax
+
+volumes:
+  infra_postgres_data_recovered:
+    external: true
+  infra_directus_uploads_recovered:
+    external: true
+  infra_directus_extensions_recovered:
+    external: true
