@@ -33,15 +33,15 @@ export default async function Hero() {
       <MouseGlow />
       <div className="relative z-10 mx-auto flex max-w-6xl items-center px-4 py-16 sm:px-6 md:py-24 lg:min-h-[80vh] lg:px-8">
         <div className="grid w-full items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="text-center lg:text-left">
+          <div className="text-left">
             <Reveal>
-              <div className="mx-auto max-w-3xl lg:mx-0">
-                <SectionHeading eyebrow="Official Alumni Network" title={title} align="center" level={1} className="section-heading-light hero-section-heading" />
+              <div className="max-w-3xl">
+                <SectionHeading eyebrow="Official Alumni Network" title={title} align="left" level={1} className="section-heading-light hero-section-heading" />
               </div>
             </Reveal>
             {settings?.hero_text?.trim() && (
               <Reveal delay={1}>
-                <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-white/80 sm:text-lg sm:leading-8 lg:mx-0">{settings.hero_text}</p>
+                <p className="mx-0 mt-6 max-w-2xl text-base leading-7 text-white/80 sm:text-lg sm:leading-8">{settings.hero_text}</p>
               </Reveal>
             )}
             <Reveal delay={2}>
